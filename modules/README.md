@@ -8,6 +8,7 @@
 | media | [`media/bodian-music/`](media/bodian-music/) | `BodianMusic.sgmodule` + `bdyy.js` | 波点音乐：会员标识、无损/付费专辑下载、付费专辑解锁、开屏/横幅/悬浮广告与商城 Tab 移除（纯 body 改写，无参数） |
 | tools | [`tools/maimemo-capture/`](tools/maimemo-capture/) | `maimemo-capture.sgmodule` + `capture.js` | 墨墨背单词请求抓包，只记录不改包 |
 | tools | [`tools/pingme-checkin/`](tools/pingme-checkin/) | `PingMe.sgmodule` + `checkin.js` + `capture.js` | PingMe 每日签到 + 视频奖励，自动抓取签到参数（每次随机设备 ID）；参数 `PROXY` / `CRON` / `PINGME_CAPTURE` |
+| tools | [`tools/camscanner/`](tools/camscanner/) | `CamScanner.sgmodule` + `camscanner.js` | 扫描全能王：至尊会员属性 + OCR/PDF 转 Word/传真/书籍模式/积分配额解锁（Stash 覆写 v2.1.0 移植）；参数 `enable` / `expiry` / `quota` / `verbose` |
 | monitor | [`monitor/vps/`](monitor/vps/) | `vps_monitor.sgmodule` + `vps_panel.js` + 服务端 | VPS 面板：CPU / 内存 / 磁盘 / 月流量 / 运行时长 |
 | ads | [`ads/google/`](ads/google/) | `Google.sgmodule` | Google 广告/统计域名 REJECT 50 条（doubleclick、googlesyndication、admob、analytics、firebase 等），纯规则无 MITM |
 | ads | [`ads/dazhong-pingqiu/`](ads/dazhong-pingqiu/) | `DazhongPingqiu.sgmodule` + 增强版 | 大众评球广告位/开屏/夏玩 RTB 竞价清零，广告接口统一回 `{}` |
@@ -26,6 +27,9 @@ https://raw.githubusercontent.com/Konoha-Naruto/surge/main/modules/media/bodian-
 https://raw.githubusercontent.com/Konoha-Naruto/surge/main/modules/tools/maimemo-capture/maimemo-capture.sgmodule
 
 # PingMe 自动签到
+
+# 扫描全能王（至尊会员）
+https://raw.githubusercontent.com/Konoha-Naruto/surge/main/modules/tools/camscanner/CamScanner.sgmodule
 https://raw.githubusercontent.com/Konoha-Naruto/surge/main/modules/tools/pingme-checkin/PingMe.sgmodule
 
 # VPS 监控（需先在服务器跑 modules/monitor/vps/install.sh）

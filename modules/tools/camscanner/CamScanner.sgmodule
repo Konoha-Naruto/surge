@@ -1,0 +1,20 @@
+#!name=扫描全能王（至尊会员）
+#!desc=改写扫描全能王（CamScanner）至尊会员属性与配额，会员节点缺失时自动补建。移植自 your98k/Rule-Hub 的 Stash 覆写 v2.1.0，纯响应体增量改写，不重建 JSON。
+#!category=会员解锁
+#!author=your98k（脚本）/ Konoha-Naruto（Surge 移植）
+#!homepage=https://github.com/your98k/Rule-Hub
+#!icon=https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/CSsaomiaoquannengwang.png
+#!date=2026-11-29
+#!system=ios
+#!arguments=enable:true,expiry:2013017600,quota:9999999,verbose:false
+#!arguments-desc=enable：启用解锁，填 false 则完全放行（快速回退）；expiry：会员到期时间戳（Unix 秒，默认 2013017600 = 2033-10-15，别超过 int32 上限 2147483647）；quota：OCR / PDF 转 Word / 传真 / 书籍模式 / 积分统一写入的额度值；verbose：填 true 在 Surge 脚本日志里输出每次判定结果
+
+[Rule]
+DOMAIN-SUFFIX,intsig.net,DIRECT
+AND,((DOMAIN-SUFFIX,intsig.net),(PROTOCOL,QUIC)),REJECT
+
+[MITM]
+hostname = %APPEND% api.intsig.net, api-cs.intsig.net
+
+[Script]
+扫描全能王至尊会员 = type=http-response,pattern=^https:\/\/api(?:-cs)?\.intsig\.net\/purchase\/cs\/query_property,requires-body=1,max-size=1048576,timeout=10,script-update-interval=86400,argument="enable={{{enable}}},expiry={{{expiry}}},quota={{{quota}}},verbose={{{verbose}}}",script-path=https://raw.githubusercontent.com/Konoha-Naruto/surge/main/modules/tools/camscanner/camscanner.js
