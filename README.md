@@ -40,6 +40,7 @@ Apple 两份要配对使用：**Download 在前，Services 在后**（Services �
 | 属性 | 模块 | 说明 |
 |---|---|---|
 | media | [qqmusic](modules/media/qqmusic/) | QQ音乐绿钻 / 金币 / 每日任务 / 红包雨签到，参数 `getck` 控制是否抓 Cookie |
+| media | [qqmusic-tasks](modules/media/qqmusic-tasks/) | QQ音乐签到 + 金币中心全部任务（视频广告/领奖/抽奖），ZenmoFeiShi/Qx 脚本 Surge 移植；与 qqmusic 模块二选一 |
 | media | [bodian-music](modules/media/bodian-music/) | 波点音乐会员标识、无损/付费专辑下载与解锁、开屏/横幅/悬浮广告与商城 Tab 移除（纯 body 改写，无参数） |
 | tools | [maimemo-capture](modules/tools/maimemo-capture/) | 墨墨签到请求抓包（只记录不改包） |
 | tools | [pingme-checkin](modules/tools/pingme-checkin/) | PingMe 每日签到 + 视频奖励，自动抓参（参数 `PROXY` / `CRON` / `PINGME_CAPTURE`） |
@@ -58,6 +59,7 @@ https://raw.githubusercontent.com/Konoha-Naruto/surge/main/modules/<属性>/<模
 | 模块 | 安装地址 |
 |---|---|
 | QQ音乐签到 | https://raw.githubusercontent.com/Konoha-Naruto/surge/main/modules/media/qqmusic/QQMusic.sgmodule |
+| QQ音乐全任务签到 | https://raw.githubusercontent.com/Konoha-Naruto/surge/main/modules/media/qqmusic-tasks/QQMusicTasks.sgmodule |
 | 波点音乐 | https://raw.githubusercontent.com/Konoha-Naruto/surge/main/modules/media/bodian-music/BodianMusic.sgmodule |
 | 墨墨抓包 | https://raw.githubusercontent.com/Konoha-Naruto/surge/main/modules/tools/maimemo-capture/maimemo-capture.sgmodule |
 | PingMe自动签到 | https://raw.githubusercontent.com/Konoha-Naruto/surge/main/modules/tools/pingme-checkin/PingMe.sgmodule |
