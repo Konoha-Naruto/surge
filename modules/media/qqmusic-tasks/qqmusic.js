@@ -153,6 +153,7 @@ async function capture() {
         write(QK, data);
         qlog("凭证", changed ? "登录材料已更新" : "登录材料已校验");
         qlog("凭证", data.refresh_key ? "自动续期材料完整" : "缺少 refresh_key");
+        if (changed || !old.authst) $notify("QQ音乐", "✅ 登录态抓取成功", "已保存登录材料" + (data.refresh_key ? "（含自动续期 refresh_key）" : "（缺少 refresh_key）") + "，之后可由定时任务自动执行");
     }
     if ($request.url.indexOf("tmead.y.qq.com/maproxy/getInfo") !== -1) {
         try {
@@ -162,8 +163,10 @@ async function capture() {
                 for (const key of Object.keys($request.headers || {})) {
                     if (!/^(host|content-length|accept-encoding|cookie)$/i.test(key)) headers[key] = $request.headers[key];
                 }
+                const previousAd = read(QA, null);
                 write(QA, { body: template, headers, saved_at: Date.now() });
                 qlog("广告", "请求模板已保存");
+                if (!previousAd || !previousAd.body || JSON.stringify(previousAd.body) !== JSON.stringify(template)) $notify("QQ音乐", "✅ 广告模板抓取成功", "视频广告任务已就绪");
             }
         } catch (e) {}
     }

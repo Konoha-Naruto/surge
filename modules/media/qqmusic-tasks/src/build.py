@@ -106,6 +106,15 @@ def main() -> None:
     sha = hashlib.sha256(src_bytes).hexdigest()
     src = src_bytes.decode("utf-8")
 
+    validate_dollars(src)
+    src = apply_capture_notifications(src)
+    validate_dollars(src)
+
+    OUT.write_text(HEADER.format(upstream=UPSTREAM, sha=sha[:16]) + src + FOOTER, encoding="utf-8")
+    print(f"wrote {OUT}  {OUT.stat().st_size} bytes  upstream_sha={sha[:16]}")
+
+
+def validate_dollars(src: str) -> None:
     found = set(re.findall(r"\$([A-Za-z_][A-Za-z0-9_]*)", src))
     unknown = sorted(found - ALLOWED_DOLLARS)
     if unknown:
@@ -114,8 +123,38 @@ def main() -> None:
             + "\n请检查并更新兼容层后再构建。"
         )
 
-    OUT.write_text(HEADER.format(upstream=UPSTREAM, sha=sha[:16]) + src + FOOTER, encoding="utf-8")
-    print(f"wrote {OUT}  {OUT.stat().st_size} bytes  upstream_sha={sha[:16]}")
+
+# 上游抓取时只写日志、不发通知，这里补上两条抓取成功通知，方便确认是否抓到。
+PATCH_LOGIN = (
+    """        write(QK, data);
+        qlog("凭证", changed ? "登录材料已更新" : "登录材料已校验");
+        qlog("凭证", data.refresh_key ? "自动续期材料完整" : "缺少 refresh_key");
+""",
+    """        write(QK, data);
+        qlog("凭证", changed ? "登录材料已更新" : "登录材料已校验");
+        qlog("凭证", data.refresh_key ? "自动续期材料完整" : "缺少 refresh_key");
+        if (changed || !old.authst) $notify("QQ音乐", "✅ 登录态抓取成功", "已保存登录材料" + (data.refresh_key ? "（含自动续期 refresh_key）" : "（缺少 refresh_key）") + "，之后可由定时任务自动执行");
+""",
+)
+
+PATCH_AD = (
+    """                write(QA, { body: template, headers, saved_at: Date.now() });
+                qlog("广告", "请求模板已保存");
+""",
+    """                const previousAd = read(QA, null);
+                write(QA, { body: template, headers, saved_at: Date.now() });
+                qlog("广告", "请求模板已保存");
+                if (!previousAd || !previousAd.body || JSON.stringify(previousAd.body) !== JSON.stringify(template)) $notify("QQ音乐", "✅ 广告模板抓取成功", "视频广告任务已就绪");
+""",
+)
+
+
+def apply_capture_notifications(src: str) -> str:
+    for old, new in (PATCH_LOGIN, PATCH_AD):
+        if old not in src:
+            raise SystemExit("上游代码段发生变化，无法注入抓取通知补丁。请检查上游 diff 后更新 src/build.py。")
+        src = src.replace(old, new, 1)
+    return src
 
 
 if __name__ == "__main__":
