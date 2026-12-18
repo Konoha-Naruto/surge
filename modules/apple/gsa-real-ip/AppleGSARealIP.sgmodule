@@ -1,0 +1,12 @@
+#!name=Apple GSA 真实 IP
+#!desc=让 gsa.apple.com 不走 Fake-IP 并直连，返回真实 IP；修复 iPadn / TestFlightKit 等工具的网络预检因命中 fake-IP 被误判为「被代理接管 / GSA 不可达」的问题。
+#!category=工具
+#!author=Konoha-Naruto
+#!date=2026-12-18
+#!system=ios
+
+[General]
+always-real-ip = %APPEND% gsa.apple.com
+
+[Rule]
+DOMAIN,gsa.apple.com,DIRECT
