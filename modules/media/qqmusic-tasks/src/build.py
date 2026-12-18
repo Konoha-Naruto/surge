@@ -71,6 +71,7 @@ HEADER = """// ─────────────────────�
           "auto-cookie": false
         }};
         if (options.body !== undefined && options.body !== null) payload.body = options.body;
+        if (options.opts && options.opts.redirection === false) payload["auto-redirect"] = false;
         fn.call($httpClient, payload, function (error, response, data) {{
           if (error) {{ reject({{ error: String(error) }}); return; }}
           var code = (response && (response.status || response.statusCode)) || 0;
@@ -124,47 +125,29 @@ def validate_dollars(src: str) -> None:
         )
 
 
-# 上游抓取时只写日志、不发通知，这里补上两条抓取成功通知，方便确认是否抓到。
-# 通知都做了 1 小时节流，避免同一次打开页面触发多次请求时反复弹通知。
+# 上游抓取时只写日志、不发通知，这里补上一条登录态抓取成功通知，方便确认是否抓到。
+# 通知做了 1 小时节流，避免同一次打开页面触发多次请求时反复弹通知。
 PATCH_LOGIN = (
-    """        write(QK, data);
-        qlog("凭证", changed ? "登录材料已更新" : "登录材料已校验");
+    """        qlog("凭证", changed ? "登录材料已更新" : "登录材料已校验");
         qlog("凭证", data.refresh_key ? "自动续期材料完整" : "缺少 refresh_key");
 """,
-    """        write(QK, data);
-        qlog("凭证", changed ? "登录材料已更新" : "登录材料已校验");
+    """        qlog("凭证", changed ? "登录材料已更新" : "登录材料已校验");
         qlog("凭证", data.refresh_key ? "自动续期材料完整" : "缺少 refresh_key");
         const captureNoticeKey = "qqmusic_qx_notice_login";
         const lastCaptureNotice = Number($prefs.valueForKey(captureNoticeKey) || 0);
         if (changed || !old.authst || Date.now() - lastCaptureNotice > 3600000) {
             $prefs.setValueForKey(String(Date.now()), captureNoticeKey);
-            $notify("QQ音乐", "✅ 登录态抓取成功", "已保存登录材料" + (data.refresh_key ? "（含自动续期 refresh_key）" : "（缺少 refresh_key）") + "，之后可由定时任务自动执行");
+            $notify("QQ音乐 · " + VERSION, "✅ 登录态抓取成功", "已保存登录材料" + (data.refresh_key ? "（含自动续期 refresh_key）" : "（缺少 refresh_key）") + "，之后可由定时任务自动执行");
         }
-""",
-)
-
-PATCH_AD = (
-    """                write(QA, { body: template, headers, saved_at: Date.now() });
-                qlog("广告", "请求模板已保存");
-""",
-    """                write(QA, { body: template, headers, saved_at: Date.now() });
-                qlog("广告", "请求模板已保存");
-                const adNoticeKey = "qqmusic_qx_notice_ad";
-                const lastAdNotice = Number($prefs.valueForKey(adNoticeKey) || 0);
-                if (Date.now() - lastAdNotice > 3600000) {
-                    $prefs.setValueForKey(String(Date.now()), adNoticeKey);
-                    $notify("QQ音乐", "✅ 广告模板抓取成功", "视频广告任务已就绪");
-                }
 """,
 )
 
 
 def apply_capture_notifications(src: str) -> str:
-    for old, new in (PATCH_LOGIN, PATCH_AD):
-        if old not in src:
-            raise SystemExit("上游代码段发生变化，无法注入抓取通知补丁。请检查上游 diff 后更新 src/build.py。")
-        src = src.replace(old, new, 1)
-    return src
+    old, new = PATCH_LOGIN
+    if old not in src:
+        raise SystemExit("上游代码段发生变化，无法注入抓取通知补丁。请检查上游 diff 后更新 src/build.py。")
+    return src.replace(old, new, 1)
 
 
 if __name__ == "__main__":

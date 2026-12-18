@@ -1,16 +1,15 @@
 #!name=QQ音乐 签到与全部金币任务
-#!desc=移植自 ZenMoFeiShi/Qx：QQ音乐签到、金币中心全部任务（含视频广告任务）与每日抽奖。打开一次金币签到页和视频任务页抓取登录态/广告模板，之后由定时任务自动执行。
+#!desc=移植自 ZenmoFeiShi/Qx v2（签到与金币领奖）：打开一次金币签到页抓取登录态，定时任务自动续期、签到、领取已可领的金币任务奖励并抽奖。任务本身需在 QQ 音乐客户端完成。
 #!category=签到
 #!author=TG@ZenMoFeiShi（脚本）/ Konoha-Naruto（Surge 移植）
 #!homepage=https://github.com/ZenmoFeiShi/Qx
 #!icon=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/qqmusic.png
-#!date=2026-12-17
+#!date=2026-12-19
 #!system=ios
 
 [Script]
-QQ音乐金币-抓登录态 = type=http-request,pattern=^https:\/\/u6\.y\.qq\.com\/cgi-bin\/musics\.fcg\?.*_webcgikey=(?:GetSignInSummary|TaskActDataReport).*,requires-body=true,timeout=30,script-path=https://raw.githubusercontent.com/Konoha-Naruto/surge/main/modules/media/qqmusic-tasks/qqmusic.js
-QQ音乐金币-抓广告模板 = type=http-request,pattern=^https:\/\/tmead\.y\.qq\.com\/maproxy\/getInfo,requires-body=true,timeout=30,script-path=https://raw.githubusercontent.com/Konoha-Naruto/surge/main/modules/media/qqmusic-tasks/qqmusic.js
+QQ音乐金币-抓登录态 = type=http-request,pattern=^https:\/\/u6\.y\.qq\.com\/cgi-bin\/musics\.fcg\?(?:[^&]*&)*_webcgikey=GetSignInSummary(?:_[A-Za-z0-9_]+)?(?:&|$),requires-body=true,timeout=30,script-path=https://raw.githubusercontent.com/Konoha-Naruto/surge/main/modules/media/qqmusic-tasks/qqmusic.js
 QQ音乐金币-定时任务 = type=cron,cronexp="*/10 * * * *",timeout=1200,wake-system=true,script-path=https://raw.githubusercontent.com/Konoha-Naruto/surge/main/modules/media/qqmusic-tasks/qqmusic.js
 
 [MITM]
-hostname = %APPEND% u6.y.qq.com, tmead.y.qq.com
+hostname = %APPEND% u6.y.qq.com
