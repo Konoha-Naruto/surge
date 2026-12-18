@@ -11,6 +11,7 @@
 | tools | [`tools/pingme-checkin/`](tools/pingme-checkin/) | `PingMe.sgmodule` + `checkin.js` + `capture.js` | PingMe 每日签到 + 视频奖励，自动抓取签到参数（每次随机设备 ID）；参数 `PROXY` / `CRON` / `PINGME_CAPTURE` |
 | tools | [`tools/wetalk/`](tools/wetalk/) | `WeTalk.sgmodule` + `wetalk.js` | WeTalk 每日签到 + 5 次视频奖励 + 邀请码回填，自动抓取账号参数（ZenmoFeiShi/Qx 移植） |
 | tools | [`tools/camscanner/`](tools/camscanner/) | `CamScanner.sgmodule` + `camscanner.js` | 扫描全能王：至尊会员属性 + OCR/PDF 转 Word/传真/书籍模式/积分配额解锁（Stash 覆写 v2.1.0 移植）；参数 `enable` / `expiry` / `quota` / `verbose` |
+| apple | [`apple/gsa-real-ip/`](apple/gsa-real-ip/) | `AppleGSARealIP.sgmodule` | 让 `gsa.apple.com` 不走 Fake-IP（`always-real-ip`）并直连；修复 iPadn / TestFlightKit 网络预检误判「被代理接管 / GSA 不可达」 |
 | monitor | [`monitor/vps/`](monitor/vps/) | `vps_monitor.sgmodule` + `vps_panel.js` + 服务端 | VPS 面板：CPU / 内存 / 磁盘 / 月流量 / 运行时长 |
 | ads | [`ads/google/`](ads/google/) | `Google.sgmodule` | Google 广告/统计域名 REJECT 50 条（doubleclick、googlesyndication、admob、analytics、firebase 等），纯规则无 MITM |
 | ads | [`ads/dazhong-pingqiu/`](ads/dazhong-pingqiu/) | `DazhongPingqiu.sgmodule` + 增强版 | 大众评球广告位/开屏/夏玩 RTB 竞价清零，广告接口统一回 `{}` |
@@ -48,6 +49,9 @@ https://raw.githubusercontent.com/Konoha-Naruto/surge/main/modules/shopping/jd/J
 
 # Google 去广告（规则版）
 https://raw.githubusercontent.com/Konoha-Naruto/surge/main/modules/ads/google/Google.sgmodule
+
+# Apple GSA 真实 IP（修复 fake-IP 导致的 GSA 不可达）
+https://raw.githubusercontent.com/Konoha-Naruto/surge/main/modules/apple/gsa-real-ip/AppleGSARealIP.sgmodule
 ```
 
 ## 添加新模块
