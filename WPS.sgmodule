@@ -3,7 +3,7 @@
 [Script]
 # SHA256 e51fcc7088848dc49dce3fa1ebcbf4f4d464dd391ecedc3b39c88611c48b54b5
 WPS Cookie = type=http-request,pattern=^https:\/\/personal-act\.wps\.cn\/activity-rubik\/activity\/page_info,requires-body=false,max-size=0,script-path=https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/wps/wps.cookie.js,img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/wps.png
-# SHA256 c446f1592b2ccc32ca67376ad5b310e04986e2231cf3645e2462523716963a87
+# SHA256 34403c91ce33fada313eac071f71d373c84b0ec4f495f8cb1d7182b21024548d
 WPS签到 = type=cron,cronexp=0 10 * * *,timeout=300,script-path=https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/wps/wps.js,img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/wps.png
 
 [MITM]
