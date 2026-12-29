@@ -1,7 +1,21 @@
-// X / Twitter GraphQL 时间线推广条目清理脚本（Surge http-response 版）
-// 移植自 Reukix/mitmhub presets/x-adblock/strip-ads.js（原版依赖 $module.addStat，这里改为 console.log）
+// X / Twitter 去广告脚本（Surge 版，http-request + http-response 共用）
+// 移植自 Reukix/mitmhub presets/x-adblock/{block-logs.js,strip-ads.js}
 (function () {
-  if (!$response || $response.status !== 200 || !$response.body) {
+  if (typeof $response === 'undefined') {
+    // http-request 阶段：拦截 /1.1/promoted_content/* 广告上报，返回空 JSON
+    console.log('X 去广告：拦截广告上报 ' + ($request && $request.url));
+    $done({
+      response: {
+        status: 200,
+        headers: { 'Content-Type': 'application/json; charset=utf-8' },
+        body: '{}'
+      }
+    });
+    return;
+  }
+
+  // http-response 阶段：清理 GraphQL 时间线响应里的推广条目
+  if ($response.status !== 200 || !$response.body) {
     $done({});
     return;
   }
@@ -72,7 +86,5 @@
   }
 
   console.log('X 去广告：移除 ' + removed + ' 条推广 (' + ($request && $request.url) + ')');
-  $done({
-    body: JSON.stringify(cleaned)
-  });
+  $done({ body: JSON.stringify(cleaned) });
 })();
