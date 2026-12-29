@@ -1,0 +1,16 @@
+#!name=X / Twitter 去广告（本机）
+#!desc=移除 X/Twitter GraphQL 时间线响应中的推广条目（promoted- / promoted_metadata），并本地拦截 /1.1/promoted_content/* 广告上报。脚本移植自 Reukix/mitmhub 的 x-adblock 模块，在 Surge 本机 MITM 中运行，不需要服务端。
+#!category=去广告
+#!author=Reukix（mitmhub 原脚本）/ Konoha-Naruto（Surge 移植）
+#!homepage=https://github.com/Reukix/mitmhub
+#!date=2026-12-29
+#!system=ios
+
+[MITM]
+hostname = %APPEND% x.com, *.x.com, twitter.com, *.twitter.com
+
+[URL Rewrite]
+^https?://[^/]+/1\.1/promoted_content/ - reject-dict
+
+[Script]
+X去广告_清理GraphQL推广 = type=http-response,pattern=^https?://[^/]+(?:/[^?]*)?/graphql/,requires-body=1,max-size=-1,timeout=10,script-update-interval=86400,script-path=https://raw.githubusercontent.com/Konoha-Naruto/surge/main/modules/ads/x-adblock/x_adblock.js

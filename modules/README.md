@@ -14,6 +14,7 @@
 | apple | [`apple/gsa-real-ip/`](apple/gsa-real-ip/) | `AppleGSARealIP.sgmodule` | 让 `gsa.apple.com` 不走 Fake-IP（`always-real-ip`）并直连；修复 iPadn / TestFlightKit 网络预检误判「被代理接管 / GSA 不可达」 |
 | monitor | [`monitor/vps/`](monitor/vps/) | `vps_monitor.sgmodule` + `vps_panel.js` + 服务端 | VPS 面板：CPU / 内存 / 磁盘 / 月流量 / 运行时长 |
 | ads | [`ads/google/`](ads/google/) | `Google.sgmodule` | Google 广告/统计域名 REJECT 50 条（doubleclick、googlesyndication、admob、analytics、firebase 等），纯规则无 MITM |
+| ads | [`ads/x-adblock/`](ads/x-adblock/) | `XAdBlock.sgmodule` + `x_adblock.js` | X / Twitter 去广告：移除 GraphQL 时间线推广条目，本地拦截 `/1.1/promoted_content/*` 广告上报（Reukix/mitmhub x-adblock 移植） |
 | ads | [`ads/dazhong-pingqiu/`](ads/dazhong-pingqiu/) | `DazhongPingqiu.sgmodule` + 增强版 | 大众评球广告位/开屏/夏玩 RTB 竞价清零，广告接口统一回 `{}` |
 | shopping | [`shopping/jd/`](shopping/jd/) | `JD.sgmodule` + `jd_patch.js` | 京东：首页/订单/物流/购物车/推荐位/工具箱去广告 + 慢慢买历史比价（Loon `京东去广告.Ipx` 移植） |
 
@@ -52,6 +53,9 @@ https://raw.githubusercontent.com/Konoha-Naruto/surge/main/modules/ads/google/Go
 
 # Apple GSA 真实 IP（修复 fake-IP 导致的 GSA 不可达）
 https://raw.githubusercontent.com/Konoha-Naruto/surge/main/modules/apple/gsa-real-ip/AppleGSARealIP.sgmodule
+
+# X / Twitter 去广告（Reukix/mitmhub 移植）
+https://raw.githubusercontent.com/Konoha-Naruto/surge/main/modules/ads/x-adblock/XAdBlock.sgmodule
 ```
 
 ## 添加新模块
